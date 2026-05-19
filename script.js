@@ -13,6 +13,10 @@ function init() {
     initAudioPlayers();
 
     // Setup Scroll Animations AFTER content is injected
+    initScrollObserver();
+}
+
+function initScrollObserver() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -45,6 +49,7 @@ window.changeLang = (lang) => {
     updateText('section-projects', data.sections.projects);
     updateText('section-skills', data.sections.skills);
     updateText('section-education', data.sections.education);
+    updateText('section-video', data.sections.video);
     updateText('section-contact', data.sections.contact);
     updateText('float-cta', data.cta.whatsapp);
 
@@ -53,6 +58,7 @@ window.changeLang = (lang) => {
     renderProjects(data.projects_list);
     renderSkills(data.skills_categories);
     renderEducation(data.education_list);
+    renderVideos(data.videos_list);
 
     // Re-init audio titles if already rendered
     updateAudioTitles(data);
@@ -95,18 +101,24 @@ function renderProjects(list) {
 
 function renderSkills(cats) {
     const container = document.getElementById('skills-list');
-    container.innerHTML = Object.entries(cats).map(([key, val]) => `
-        <div class="reveal">
-            <h3 class="text-sm font-bold text-violet-400 uppercase tracking-widest mb-4">${val.split(':')[0]}</h3>
-            <div class="flex flex-wrap gap-2">
-                ${val.split(':')[1].split('،').concat(val.split(':')[1].split(',')).filter(s => s.trim().length > 0 && !s.includes(':')).map(skill => `
-                    <span class="px-3 py-1 bg-violet-500/10 border border-violet-500/20 rounded-full text-xs text-violet-300 font-medium">
-                        ${skill.trim()}
-                    </span>
-                `).join('')}
+    container.innerHTML = Object.entries(cats).map(([key, val]) => {
+        const title = val.includes(':') ? val.split(':')[0] : val;
+        const skillsContent = val.includes(':') ? val.split(':')[1] : '';
+        const skillArray = skillsContent.split(/[،,]/).filter(s => s.trim().length > 0);
+
+        return `
+            <div class="reveal">
+                <h3 class="text-sm font-bold text-violet-400 uppercase tracking-widest mb-4">${title}</h3>
+                <div class="flex flex-wrap gap-2">
+                    ${skillArray.map(skill => `
+                        <span class="px-3 py-1 bg-violet-500/10 border border-violet-500/20 rounded-full text-xs text-violet-300 font-medium">
+                            ${skill.trim()}
+                        </span>
+                    `).join('')}
+                </div>
             </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 function renderEducation(list) {
@@ -116,6 +128,64 @@ function renderEducation(list) {
             <p class="text-gray-300">${item}</p>
         </div>
     `).join('');
+}
+
+function renderVideos(list) {
+    const container = document.getElementById('video-container');
+    if (!container) return;
+
+    container.innerHTML = list.map(video => {
+        let embedHtml = '';
+        const isVertical = video.aspect === 'vertical';
+        const aspectClass = isVertical ? 'aspect-[9/16]' : 'aspect-video';
+        const isRestricted = video.restricted === true;
+
+        if (isRestricted) {
+            // Fallback card for videos with embedding restrictions
+            const icon = video.type === 'youtube' ? 'play-circle' : 'facebook';
+            embedHtml = `
+                <div class="w-full h-full flex flex-col items-center justify-center bg-dark-900/50 group-hover:bg-dark-800/80 transition-all gap-4">
+                    <div class="w-16 h-16 rounded-full bg-violet-500 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                </div>
+            `;
+        } else if (video.type === 'youtube') {
+            let vidId = '';
+            if (video.url.includes('youtu.be/')) {
+                vidId = video.url.split('youtu.be/')[1].split('?')[0];
+            } else if (video.url.includes('v=')) {
+                vidId = video.url.split('v=')[1].split('&')[0];
+            } else {
+                vidId = video.url.split('/').pop().split('?')[0];
+            }
+            embedHtml = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${vidId}" frameborder="0" allowfullscreen></iframe>`;
+        } else if (video.type === 'facebook') {
+            embedHtml = `<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(video.url)}&show_text=0&width=500" class="w-full h-full" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
+        }
+
+        return `
+            <div class="reveal glass rounded-2xl overflow-hidden hover:border-violet-500/50 transition-all group ${isVertical ? 'row-span-2' : ''}">
+                <div class="${aspectClass} bg-dark-700 relative overflow-hidden ${isRestricted ? 'cursor-pointer' : ''}" ${isRestricted ? `onclick="window.open('${video.url}', '_blank')"` : ''}>
+                    ${embedHtml}
+                    ${isRestricted ? '<div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 text-[10px] text-white rounded">External Link Required</div>' : ''}
+                    <div class="absolute inset-0 pointer-events-none border-2 border-transparent group-hover:border-violet-500/20 transition-all"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-emerald-400 mb-2">${video.title}</h3>
+                    <p class="text-sm text-gray-500 mb-4">${video.desc}</p>
+                    <a href="${video.url}" target="_blank" class="text-xs text-violet-400 font-bold uppercase tracking-widest hover:text-white transition-colors flex items-center gap-2">
+                        View on ${video.type === 'facebook' ? 'Facebook' : 'YouTube'} ↗
+                        ${isRestricted ? '<span class="text-[8px] bg-violet-500/20 px-1 rounded animate-pulse">Required</span>' : ''}
+                    </a>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    initScrollObserver();
 }
 
 // Audio Player System
@@ -186,7 +256,7 @@ window.toggleAudio = (id) => {
     }
 
     if (audio.paused) {
-        audio.play();
+        audio.play().catch(err => console.log("Audio play failed:", err));
         card.classList.add('playing');
         icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
         activeAudio = audio;
@@ -229,6 +299,7 @@ function pauseAudio(id) {
 
 window.seek = (e, id) => {
     const audio = document.getElementById(`audio-${id}`);
+    if (!audio.duration) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const percentage = x / rect.width;
@@ -236,6 +307,7 @@ window.seek = (e, id) => {
 };
 
 function formatTime(seconds) {
+    if (isNaN(seconds)) return "00:00";
     const min = Math.floor(seconds / 60);
     const sec = Math.floor(seconds % 60);
     return `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;

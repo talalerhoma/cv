@@ -11,6 +11,7 @@ window.translations = {
             skills: "المهارات",
             education: "المؤهلات والشهادات",
             portfolio: "المعرض الإبداعي",
+            video: "معرض إنتاج الفيديو",
             contact: "اتصل بي"
         },
         audio_titles: {
@@ -30,7 +31,7 @@ window.translations = {
             { role: "محرر فيديو، مصور وموشن جرافيك", company: "شركة حور ميديا للإنتاج | تونس", period: "2025 – حتى الآن", bullets: ["تنفيذ أعمال المونتاج الاحترافي للمحتوى الإعلاني والإعلامي.", "التنسيق مع فرق التصوير والإخراج خلال مراحل الإنتاج المختلفة.", "تصميم موشن جرافيك ومؤثرات بصرية تخدم الرسالة الإعلامية."] },
             { role: "مشرف عام ومحرر فيديو", company: "وزارة الداخلية – مكتب الإعلام الأمني | ليبيا", period: "2022", bullets: ["الإشراف العام على العمليات الإعلامية وتنسيق التقارير الصحفية.", "تصوير ومونتاج المحتوى المرئي وتنسيق الرسائل الرسمية."] },
             { role: "مقدم برامج ومسؤول مونتاج", company: "راديو ليبيا هيتس وراديو الجامعة | ليبيا", period: "2018 – 2022", bullets: ["إعداد وتقديم برامج الصباح والبودكاست والتعليق الصوتي الإعلاني الاحترافي.", "إدارة قسم المنسقين وتوزيع جداول المهام والعمليات وسير الإنتاج الإذاعي."] },
-            { role: "مصور ومحرر فيديو", company: "شركة New Media | تونس", period: "2019", bullets: ["تصوير وتحرير محتوى إعلامي وإعلاني احترافي للمنصات الرقمية.", "إدارة عمليات ما بعد الإنتاج بما يشمل تصحيح الألوان والمكساج الصوتي."] },
+            { role: "مصور ومحرر فيديو", company: "شركة New Media | تونس", period: "2019", bullets: ["تصوير وتحرير محتوى إعلامي إعلاني احترافي للمنصات الرقمية.", "إدارة عمليات ما بعد الإنتاج بما يشمل تصحيح الألوان والمكساج الصوتي."] },
             { role: "محلل بيانات ونظم", company: "مجموعة KAITO الصينية / شركة المدار | ليبيا", period: "2017 – 2019", bullets: ["تحليل بيانات الصيحات السوقية وتقديم التوصيات الاستراتيجية.", "إدخال ومعالجة البيانات لضمان دقة التقارير الإدارية."] },
             { role: "مدير قسم الجرافيك", company: "مكتب الرسالة وصحيفة الديوان | ليبيا", period: "2013 – 2017", bullets: ["إدارة قسم التصميم وتطوير الهويات البصرية واللافتات الإعلانية.", "تنفيذ مشاريع التصميم المطبوع والكروت الشخصية للعملاء."] }
         ],
@@ -52,6 +53,17 @@ window.translations = {
             "شهادة منظومة أماديوس – معهد جنيف لعلوم الطيران",
             "دورات تقنية: صيانة الحاسوب، صيانة الهواتف، المحاسبة لغير المحاسبين"
         ],
+        videos_list: [
+            { title: "منصة رياضية", desc: "مونتاج وتصوير ومشاهد بالذكاء الاصطناعي", url: "https://www.facebook.com/reel/946481758030037", type: "facebook", aspect: "vertical" },
+            { title: "صراع الجبابرة", desc: "تصوير كروما (خلفية خضراء) لمحتوى منوع", url: "https://www.facebook.com/reel/934760842471795", type: "facebook", aspect: "horizontal" },
+            { title: "برنامج سرد قصص", desc: "إنتاج ومونتاج محتوى سردي", url: "https://www.facebook.com/reel/1883565145608962", type: "facebook", aspect: "horizontal" },
+            { title: "منصة منوعة - ريل", desc: "مونتاج محتوى رقمي سريع", url: "https://www.facebook.com/reel/2405326693250733", type: "facebook", aspect: "vertical" },
+            { title: "فيديو رياضي", desc: "تغطية ومونتاج أحداث رياضية", url: "https://www.facebook.com/reel/1450239653348570", type: "facebook", aspect: "vertical" },
+            { title: "أنت لست زهرة", desc: "فلم قصير - جميع المشاهد بالذكاء الاصطناعي", url: "https://youtu.be/P9ziRHOtF78", type: "youtube", aspect: "horizontal", restricted: true },
+            { title: "حوارات أمنية", desc: "بودكاست وزارة الداخلية - إشراف ومونتاج", url: "https://www.facebook.com/watch/?v=1028540261770024", type: "facebook", aspect: "horizontal" },
+            { title: "تجربة Adobe Firefly", desc: "استخدام الذكاء الاصطناعي في التصميم", url: "https://www.facebook.com/reel/662603752447304", type: "facebook", aspect: "horizontal", restricted: true },
+            { title: "الكمين", desc: "فلم قصير - إنتاج ومونتاج", url: "https://www.facebook.com/reel/1549605435702368", type: "facebook", aspect: "horizontal" }
+        ],
         cta: {
             whatsapp: "تواصل عبر واتساب",
             behance: "شاهد الأعمال على Behance"
@@ -69,6 +81,7 @@ window.translations = {
             skills: "Skills",
             education: "Education & Certifications",
             portfolio: "Creative Portfolio",
+            video: "Video Production Showcase",
             contact: "Contact Me"
         },
         audio_titles: {
@@ -110,6 +123,17 @@ window.translations = {
             "Amadeus System Certification – Geneva Institute of Aviation Sciences",
             "Technical Courses: Computer & Mobile Maintenance, Accounting for Non-Accountants"
         ],
+        videos_list: [
+            { title: "Sports Platform", desc: "Editing, filming, and AI-generated scenes", url: "https://www.facebook.com/reel/946481758030037", type: "facebook", aspect: "vertical" },
+            { title: "Clash of Titans", desc: "Chroma key (Green Screen) variety content", url: "https://www.facebook.com/reel/934760842471795", type: "facebook", aspect: "horizontal" },
+            { title: "Storytelling Program", desc: "Production and editing for narrative content", url: "https://www.facebook.com/reel/1883565145608962", type: "facebook", aspect: "horizontal" },
+            { title: "Variety Platform Reel", desc: "Fast-paced digital content editing", url: "https://www.facebook.com/reel/2405326693250733", type: "facebook", aspect: "vertical" },
+            { title: "Sports Highlight", desc: "Sports event coverage and montage", url: "https://www.facebook.com/reel/1450239653348570", type: "facebook", aspect: "vertical" },
+            { title: "You Are Not a Flower", desc: "Short film - Entirely AI-generated", url: "https://youtu.be/P9ziRHOtF78", type: "youtube", aspect: "horizontal", restricted: true },
+            { title: "Security Dialogues", desc: "Ministry of Interior Podcast - Supervision & Editing", url: "https://www.facebook.com/watch/?v=1028540261770024", type: "facebook", aspect: "horizontal" },
+            { title: "Adobe Firefly Test", desc: "Using AI in design", url: "https://www.facebook.com/reel/662603752447304", type: "facebook", aspect: "horizontal", restricted: true },
+            { title: "The Ambush", desc: "Short film - Production & Editing", url: "https://www.facebook.com/reel/1549605435702368", type: "facebook", aspect: "horizontal" }
+        ],
         cta: {
             whatsapp: "Contact on WhatsApp",
             behance: "View Work on Behance"
@@ -127,6 +151,7 @@ window.translations = {
             skills: "Compétences",
             education: "Éducation & Certifications",
             portfolio: "Portfolio Créatif",
+            video: "Galerie de Production Vidéo",
             contact: "Contactez-moi"
         },
         audio_titles: {
@@ -155,7 +180,7 @@ window.translations = {
             tech: "Technique: Développement ERP, Python, WordPress",
             creative: "Créatif: Voix-Off, Montage Audio/Vidéo, Vidéographie, Motion Graphics",
             mgmt: "Gestion: Analyse de Données, Archivage, Gestion d'Équipe",
-            lang: "Langues: Arabe (Maternelle), Anglais (Professionnel)"
+            lang: "Languages: Arabe (Maternelle), Anglais (Professionnel)"
         },
         education_list: [
             "Diplôme Supérieur en Sciences Administratives",
@@ -163,10 +188,18 @@ window.translations = {
             "Certification Amadeus",
             "Cours Techniques: Maintenance Informatique"
         ],
+        videos_list: [
+            { title: "Plateforme Sportive", desc: "Montage, tournage et scènes IA", url: "https://www.facebook.com/reel/946481758030037", type: "facebook", aspect: "vertical" },
+            { title: "Choc des Titans", desc: "Tournage sur fond vert (Chroma key)", url: "https://www.facebook.com/reel/934760842471795", type: "facebook", aspect: "horizontal" },
+            { title: "Sard Qasasi", desc: "Production et montage de narration", url: "https://www.facebook.com/reel/1883565145608962", type: "facebook", aspect: "horizontal" },
+            { title: "You Are Not a Flower", desc: "Court métrage - Entièrement généré par l'IA", url: "https://youtu.be/P9ziRHOtF78", type: "youtube", aspect: "horizontal", restricted: true },
+            { title: "Security Dialogues", desc: "Podcast - Supervision & Montage", url: "https://www.facebook.com/watch/?v=1028540261770024", type: "facebook", aspect: "horizontal" },
+            { title: "Adobe Firefly", desc: "IA dans le design", url: "https://www.facebook.com/reel/662603752447304", type: "facebook", aspect: "horizontal", restricted: true },
+            { title: "L'Embuscade", desc: "Court métrage", url: "https://www.facebook.com/reel/1549605435702368", type: "facebook", aspect: "horizontal" }
+        ],
         cta: {
             whatsapp: "Contacter via WhatsApp",
             behance: "Voir sur Behance"
         }
     }
 };
-
