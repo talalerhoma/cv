@@ -55,8 +55,8 @@ window.translations = {
         ],
         videos_list: [
             { title: "منصة رياضية", desc: "مونتاج وتصوير ومشاهد بالذكاء الاصطناعي", url: "https://www.facebook.com/reel/946481758030037", type: "facebook", aspect: "vertical" },
-            { title: "صراع الجبابرة", desc: "تصوير كروما (خلفية خضراء) لمحتوى منوع", url: "https://www.facebook.com/reel/934760842471795", type: "facebook", aspect: "horizontal" },
-            { title: "برنامج سرد قصص", desc: "إنتاج ومونتاج محتوى سردي", url: "https://www.facebook.com/reel/1883565145608962", type: "facebook", aspect: "horizontal" },
+            { title: "صراع الجبابرة", desc: "تصوير كروما (خلفية خضراء) لمحتوى منوع", url: "https://youtu.be/HJq5BZmNJbg", type: "youtube", aspect: "horizontal" },
+            { title: "برنامج سرد قصص", desc: "إنتاج ومونتاج محتوى سردي", url: "https://www.youtube.com/watch?v=1ndQNn6WDus", type: "youtube", aspect: "horizontal" },
             { title: "منصة منوعة - ريل", desc: "مونتاج محتوى رقمي سريع", url: "https://www.facebook.com/reel/2405326693250733", type: "facebook", aspect: "vertical" },
             { title: "فيديو رياضي", desc: "تغطية ومونتاج أحداث رياضية", url: "https://www.facebook.com/reel/1450239653348570", type: "facebook", aspect: "vertical" },
             { title: "أنت لست زهرة", desc: "فلم قصير - جميع المشاهد بالذكاء الاصطناعي", url: "https://youtu.be/P9ziRHOtF78", type: "youtube", aspect: "horizontal", restricted: true },
